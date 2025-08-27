@@ -139,7 +139,8 @@ class _DashboardState extends State<Dashboard> {
                         style: OutlinedButton.styleFrom(
                           foregroundColor: const Color(0xFF6B7280),
                           side: const BorderSide(color: Color(0xFFD1D5DB)),
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
                         ),
                       ),
                     ],
@@ -147,7 +148,7 @@ class _DashboardState extends State<Dashboard> {
                 ),
               ),
             ),
-            
+
             // Content
             Expanded(
               child: SingleChildScrollView(
@@ -213,7 +214,7 @@ class _DashboardState extends State<Dashboard> {
                       ),
                     ),
                     const SizedBox(height: 24),
-                    
+
                     // Quick Actions
                     GridView.count(
                       crossAxisCount: widget.user['role'] == 'admin' ? 3 : 2,
@@ -221,7 +222,7 @@ class _DashboardState extends State<Dashboard> {
                       physics: const NeverScrollableScrollPhysics(),
                       crossAxisSpacing: 16,
                       mainAxisSpacing: 16,
-                      childAspectRatio: 1.2,
+                      childAspectRatio: 0.9,
                       children: [
                         // Transfer Money
                         _buildActionCard(
@@ -235,7 +236,7 @@ class _DashboardState extends State<Dashboard> {
                             });
                           },
                         ),
-                        
+
                         // Transaction History
                         _buildActionCard(
                           icon: Icons.history,
@@ -248,7 +249,7 @@ class _DashboardState extends State<Dashboard> {
                             });
                           },
                         ),
-                        
+
                         // Admin Panel (only for admin users)
                         if (widget.user['role'] == 'admin')
                           _buildActionCard(
@@ -265,7 +266,7 @@ class _DashboardState extends State<Dashboard> {
                       ],
                     ),
                     const SizedBox(height: 24),
-                    
+
                     // Account Info
                     Card(
                       color: Colors.white.withOpacity(0.8),
@@ -287,16 +288,22 @@ class _DashboardState extends State<Dashboard> {
                               ),
                             ),
                             const SizedBox(height: 16),
-                            _buildInfoRow('الاسم الكامل', widget.user['fullName']),
-                            _buildInfoRow('البريد الإلكتروني', widget.user['email']),
+                            _buildInfoRow(
+                                'الاسم الكامل', widget.user['fullName']),
+                            _buildInfoRow(
+                                'البريد الإلكتروني', widget.user['email']),
                             _buildInfoRow('حالة الحساب', 'نشط', isStatus: true),
                             _buildInfoRow(
                               'نوع الحساب',
-                              widget.user['role'] == 'admin' ? 'مدير النظام' : 'مستخدم عادي',
+                              widget.user['role'] == 'admin'
+                                  ? 'مدير النظام'
+                                  : 'مستخدم عادي',
                               isRole: true,
                               isAdmin: widget.user['role'] == 'admin',
                             ),
-                            _buildInfoRow('العملة الافتراضية', 'SYP - الليرة السورية', isCurrency: true),
+                            _buildInfoRow(
+                                'العملة الافتراضية', 'SYP - الليرة السورية',
+                                isCurrency: true),
                           ],
                         ),
                       ),
@@ -388,7 +395,11 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
-  Widget _buildInfoRow(String label, String value, {bool isStatus = false, bool isRole = false, bool isAdmin = false, bool isCurrency = false}) {
+  Widget _buildInfoRow(String label, String value,
+      {bool isStatus = false,
+      bool isRole = false,
+      bool isAdmin = false,
+      bool isCurrency = false}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Row(
@@ -421,14 +432,17 @@ class _DashboardState extends State<Dashboard> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               decoration: BoxDecoration(
-                color: isAdmin ? const Color(0xFFFEE2E2) : const Color(0xFFF3F4F6),
+                color:
+                    isAdmin ? const Color(0xFFFEE2E2) : const Color(0xFFF3F4F6),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
                 value,
                 style: TextStyle(
                   fontSize: 12,
-                  color: isAdmin ? const Color(0xFFB91C1C) : const Color(0xFF374151),
+                  color: isAdmin
+                      ? const Color(0xFFB91C1C)
+                      : const Color(0xFF374151),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -464,4 +478,3 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 }
-

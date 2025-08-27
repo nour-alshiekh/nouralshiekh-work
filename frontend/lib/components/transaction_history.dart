@@ -63,8 +63,23 @@ class _TransactionHistoryState extends State<TransactionHistory> {
     return formatter.format(amount);
   }
 
-  String _formatDate(String dateString) {
-    final date = DateTime.parse(dateString);
+  String _formatDate(dynamic dateValue) {
+    if (dateValue == null) return 'غير متوفر';
+    DateTime? date;
+    try {
+      if (dateValue is String) {
+        date = DateTime.parse(dateValue);
+      } else if (dateValue is int) {
+        // Support timestamps in milliseconds
+        date = DateTime.fromMillisecondsSinceEpoch(dateValue);
+      } else if (dateValue is DateTime) {
+        date = dateValue;
+      }
+    } catch (_) {
+      // Fallback to showing the raw value if parsing fails
+      return dateValue.toString();
+    }
+    if (date == null) return 'غير متوفر';
     final formatter = DateFormat('dd/MM/yyyy HH:mm', 'ar');
     return formatter.format(date);
   }
